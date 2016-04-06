@@ -4,6 +4,7 @@ Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database wit
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
+
 ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### Building Apache Cassandra 3.0 with OpenJDK
