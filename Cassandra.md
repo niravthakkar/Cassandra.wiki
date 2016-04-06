@@ -57,8 +57,7 @@ bash ./get_source.sh
 bash ./configure --with-jvm-variants=zero --with-cacerts-file=/usr/lib64/jvm/java-1.7.0-openjdk-1.7.0/jre/lib/security/cacerts
 
 make DEBUG_BINARIES=true all
-
-    * Note: Don't set JAVA_HOME before building open-JDK, it might give issues
+    **Note:** Don't set JAVA_HOME before building open-JDK, it might give issues
 ```
 
 ### Step 5: Install the required version of Snappy-Java which supports System-Z architecture:
