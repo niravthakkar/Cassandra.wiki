@@ -4,7 +4,6 @@ Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database wit
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
-
 ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### Building Apache Cassandra 3.0 with OpenJDK
@@ -37,7 +36,7 @@ export PATH=$PATH:<source_root>/make-3.82/
 ```        
 ### Step 3: Install ANT:
 ```
-cd /<source_root>/
+cd <source_root>
 wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.2-bin.tar.gz
 tar -xvf apache-ant-1.9.2-bin.tar.gz
 cd apache-ant-1.9.2
@@ -48,23 +47,23 @@ export PATH=$PATH:`pwd`
 ```
 ### Step 3: Build open JDK8(only for SLES12): 
 ```
-cd /<source_root>
+cd <source_root>
 hg clone http://hg.openjdk.java.net/jdk8u/jdk8u60/
 
-cd /<source_root>/jdk8u60/
+cd <source_root>/jdk8u60/
 bash ./get_source.sh
 bash ./configure --with-jvm-variants=zero --with-cacerts-file=/usr/lib64/jvm/java-1.7.0-openjdk-1.7.0/jre/lib/security/cacerts
 
 make DEBUG_BINARIES=true all
 
-(Dont set JAVA_HOME before building JDK, it might give issues)
+    * Note: Don't set JAVA_HOME before building open-JDK, it might give issues
 ```
 
-### Step 4: Install the latest version of Snappy-Java:
+### Step 4: Install the required version of Snappy-Java which supports System-Z architecture:
  ```
-cd /<source_root>/
+cd <source_root>
 git clone https://github.com/xerial/snappy-java.git
-cd snappy-java
+cd <source_root>/snappy-java
 git checkout develop
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
 export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
@@ -77,38 +76,39 @@ export JAVA_HOME=/<source_root>/jdk8u60/build/linux-s390x-normal-zero-release/im
 export PATH=/<source_root>//jdk8u60/build/linux-s390x-normal-zero-release/images/j2sdk-image/bin/:$PATH
 export ANT_OPTS="-Xms4G -Xmx4G"
 ```    
-### Step 6: Build and install Apache Cassandra 3.0:
+### Step 6: Build and install required dependencies for Apache Cassandra 3.0:
 ```
 * Build jna:
 ```
-cd /<source_root>
+cd <source_root>
 git clone https://github.com/java-native-access/jna.git
-cd /<source_root>/jna
+cd <source_root>/jna
 ant
 
 ```
 
 * Build Javascript Engine
 ```
-First build js.jar required for the engine
+    First build js.jar required for the engine
+    ```
+        cd /<source_root>
+        git clone https://github.com/mozilla/rhino.git
+        cd /<source_root>/rhino
+        ant jar
+    ```
+    cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/apache-ant-1.9.2/lib/
+    cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/cassandra/lib/
 
-cd /<source_root>
-git clone https://github.com/mozilla/rhino.git
-cd /<source_root>/rhino
-ant jar
-cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/apache-ant-1.9.2/lib/
-cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/cassandra/lib/
-
-cd /<source_root>
+cd <source_root>
 svn checkout https://svn.java.net/svn/scripting~svn 
-rm "/<source_root>/scripting~svn/trunk/engines/javascript/lib/js.jar"
-cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar "/<source_root>/scripting~svn/trunk/engines/javascript/lib/"
-cd "/<source_root>/scripting~svn/trunk/engines/javascript/make/"
+rm "<source_root>/scripting~svn/trunk/engines/javascript/lib/js.jar"
+cp  <source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar "<source_root>/scripting~svn/trunk/engines/javascript/lib/"
+cd "<source_root>/scripting~svn/trunk/engines/javascript/make/"
 ant clean all
 
 ```
 
-cd /<source_root>
+cd <source_root>
 git clone https://github.com/apache/cassandra.git
 cd cassandra
 git checkout 3.0
@@ -156,14 +156,14 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
         
 ```
 
-* Build Apache Cassandra:
+### Step 7 Build Apache Cassandra:
 ```
 cd /<source_root>/cassandra
 ant
 ```
     * The Apache Cassandra jar file is available under the bin folder.
  
-### Step 7: (Optional) Run the unit tests:
+### Step 8: (Optional) Run the unit tests:
 
 * Run the Cassandra test suite         
 ```
