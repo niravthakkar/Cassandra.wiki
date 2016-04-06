@@ -27,13 +27,14 @@ tar -xvf make-3.82.tar.gz
 cd <source_root>/make-3.82/
 sh configure
 sh build.sh
+export PATH=$PATH:<source_root>/make-3.82/
 ```
 ### Step 2: Set environment variables:
 ```    
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export PATH=$PATH:<source_root>/make-3.82/
+
 ```        
 ### Step 3: Install ANT:
 ```
