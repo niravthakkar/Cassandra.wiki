@@ -47,7 +47,7 @@ cd bin
 export PATH=$PATH:`pwd`
 
 ```
-### Step 3: Build open JDK8(only for SLES12): 
+### Step 4: Build open JDK8(only for SLES12): 
 ```
 cd <source_root>
 hg clone http://hg.openjdk.java.net/jdk8u/jdk8u60/
@@ -61,7 +61,7 @@ make DEBUG_BINARIES=true all
     * Note: Don't set JAVA_HOME before building open-JDK, it might give issues
 ```
 
-### Step 4: Install the required version of Snappy-Java which supports System-Z architecture:
+### Step 5: Install the required version of Snappy-Java which supports System-Z architecture:
  ```
 cd <source_root>
 git clone https://github.com/xerial/snappy-java.git
@@ -72,12 +72,6 @@ export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```
 
-* Export environment variables for java as well as set the required options for building Cassandra using Ant:
-```
-export JAVA_HOME=/<source_root>/jdk8u60/build/linux-s390x-normal-zero-release/images/j2sdk-image
-export PATH=/<source_root>//jdk8u60/build/linux-s390x-normal-zero-release/images/j2sdk-image/bin/:$PATH
-export ANT_OPTS="-Xms4G -Xmx4G"
-```    
 ### Step 6: Build and install required dependencies for Apache Cassandra 3.0:
 ```
 * Build jna:
@@ -109,7 +103,14 @@ cd "<source_root>/scripting~svn/trunk/engines/javascript/make/"
 ant clean all
 
 ```
+### Step 6: Build Cassandra
 
+* Export environment variables for java as well as set the required options for building Cassandra using ANT:
+```
+export JAVA_HOME=<source_root>/jdk8u60/build/linux-s390x-normal-zero-release/images/j2sdk-image
+export PATH=<source_root>//jdk8u60/build/linux-s390x-normal-zero-release/images/j2sdk-image/bin/:$PATH
+export ANT_OPTS="-Xms4G -Xmx4G"
+```    
 cd <source_root>
 git clone https://github.com/apache/cassandra.git
 cd cassandra
@@ -158,14 +159,14 @@ cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
         
 ```
 
-### Step 7 Build Apache Cassandra:
+* Build Apache Cassandra:
 ```
 cd /<source_root>/cassandra
 ant
 ```
     * The Apache Cassandra jar file is available under the bin folder.
  
-### Step 8: (Optional) Run the unit tests:
+### Step 7: (Optional) Run the unit tests:
 
 * Run the Cassandra test suite         
 ```
