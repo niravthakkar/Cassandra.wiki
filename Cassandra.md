@@ -57,7 +57,7 @@ bash ./get_source.sh
 bash ./configure --with-jvm-variants=zero --with-cacerts-file=/usr/lib64/jvm/java-1.7.0-openjdk-1.7.0/jre/lib/security/cacerts
 
 make DEBUG_BINARIES=true all
-    **Note:** Don't set JAVA_HOME before building open-JDK, it might give issues
+* Note: Don't set JAVA_HOME before building Open-JDK, it might give issues
 ```
 
 ### Step 5: Install the required version of Snappy-Java which supports System-Z architecture:
@@ -66,12 +66,12 @@ cd <source_root>
 git clone https://github.com/xerial/snappy-java.git
 cd <source_root>/snappy-java
 git checkout develop
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (Only for RHEL7)
-export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (Only for SLES12)
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk (For RHEL7)
+export JAVA_HOME=/usr/lib64/jvm/java-1.7.0 (For SLES12)
 make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git
 ```
 
-### Step 6: Build and install required dependencies for Apache Cassandra 3.0:
+### Step 6: Build and install the required dependencies for Apache Cassandra 3.0:
 ```
 * Build jna:
 ```
