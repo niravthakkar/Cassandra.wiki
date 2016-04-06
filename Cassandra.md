@@ -74,32 +74,32 @@ make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.
 ### Step 6: Build and install the required dependencies for Apache Cassandra 3.0:
 ```
 * Build jna:
-```
-cd <source_root>
-git clone https://github.com/java-native-access/jna.git
-cd <source_root>/jna
-ant
+    ```
+    cd <source_root>
+    git clone https://github.com/java-native-access/jna.git
+    cd <source_root>/jna
+    ant
 
-```
+    ```
 
 * Build Javascript Engine
-```
-    First build js.jar required for the engine
     ```
+    First build js.jar required for the engine
+        ```
         cd /<source_root>
         git clone https://github.com/mozilla/rhino.git
         cd /<source_root>/rhino
         ant jar
-    ```
-    cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/apache-ant-1.9.2/lib/
-    cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/cassandra/lib/
+        ```
+        cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/apache-ant-1.9.2/lib/
+        cp  /<source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar /<source_root>/cassandra/lib/
 
-cd <source_root>
-svn checkout https://svn.java.net/svn/scripting~svn 
-rm "<source_root>/scripting~svn/trunk/engines/javascript/lib/js.jar"
-cp  <source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar "<source_root>/scripting~svn/trunk/engines/javascript/lib/"
-cd "<source_root>/scripting~svn/trunk/engines/javascript/make/"
-ant clean all
+    cd <source_root>
+    svn checkout https://svn.java.net/svn/scripting~svn 
+    rm "<source_root>/scripting~svn/trunk/engines/javascript/lib/js.jar"
+    cp  <source_root>/rhino/build/rhino1.7.8-SNAPSHOT/js.jar "<source_root>/scripting~svn/trunk/engines/javascript/lib/"
+    cd "<source_root>/scripting~svn/trunk/engines/javascript/make/"
+    ant clean all
 
 ```
 ### Step 6: Build Cassandra
