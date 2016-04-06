@@ -35,7 +35,7 @@ export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 export PATH=$PATH:<source_root>/make-3.82/
 ```        
-### Step 3: Install Ant:
+### Step 3: Install ANT:
 ```
 cd /<source_root>/
 wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.2-bin.tar.gz
