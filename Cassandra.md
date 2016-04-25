@@ -113,7 +113,7 @@ export ANT_OPTS="-Xms4G -Xmx4G"
 cd <source_root>
 git clone https://github.com/apache/cassandra.git
 cd cassandra
-git checkout 3.0
+git checkout cassandra-3.0
 ```        
 * Replace the original Snappy-Java jar and JNA jar files in the lib folder with the ones build in the previous steps:
 ```
