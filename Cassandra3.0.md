@@ -88,7 +88,7 @@ cd /<source_root>/cassandra/
 ant test
 ```        
 _**Note:**_ 
-_Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not related to Linux on z system. Some test case may fail due to lack of enough resources. You may try to increase the value of timeout, per thread memory and key_cache as shown below to avoid test case failures._
+_Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as these are not related to Linux on z system. Some test case may fail due to lack of enough resources. You may try to increase the value of timeout, per thread memory and key_cache as shown below to avoid test case failures._
 
 *  Replace time out value in build.xml file as shown below to avoid timeout error for multiple test cases.
 ```
@@ -104,7 +104,7 @@ _Ignore `LegacySSTableTest`, `ClientModeSSTableTest` failure as it is not relate
   
 * Set per thread memory to higher value for cql-tests to execute smoothly or to avoid test case failure due to timeout and memory error 
 
-    `Edit the file /<source_root>/casssandra/build.xml`, set the jvmarg value to 512k instead of 256k (line 1379 and 1421)
+    `Edit the file /<source_root>/casssandra/build.xml`, and change jvmarg value (`<jvmarg value="-Xss256k"/> to <jvmarg value="-Xss512k"/>`)
     
     
 *  Add below content in `/<source_root>/cassandra/test/conf/cassandra.yaml` to change the key cache size as per requirement
