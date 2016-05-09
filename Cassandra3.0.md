@@ -9,7 +9,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 ### Building Apache Cassandra 3.0 with OpenJDK
 
-The following build instructions have been tested with Apache Cassandra 3.0 on Linux on Z Systems with Java OpenJDK.
+The following build instructions have been tested with Apache Cassandra 3.0 on Linux on z Systems with Java OpenJDK.
 
 ### Step 1: Install the dependencies
 
